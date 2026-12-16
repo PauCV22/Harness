@@ -19,7 +19,7 @@
   },
   "devDependencies": {
     "@colbymchenry/codegraph": "1.6.7",
-    "@fission-ai/openspec": "2.3.0",
+    "@fission-ai/openspec": "2.4.1",
     "lefthook": "2.3.1"
   },
   "overrides": {
