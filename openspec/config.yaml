@@ -1,0 +1,115 @@
+schema: spec-driven
+
+context: |
+  Language: es
+  All artifacts must be written in es.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+  Code, identifiers, commands and paths stay in English.
+
+  PROJECT
+  multiagente-finanzas is a multi-agent investment dashboard for market analysis and portfolio monitoring.
+
+  SOURCES OF TRUTH
+  - The problem and its decisions: docs/initiatives/<initiative>/01-prd.md (D-XX).
+  - The solution and its traceability: docs/initiatives/<initiative>/02-solution.md (RF-XX).
+  - What gets delivered: docs/initiatives/<initiative>/03-slices.md (one slice = one issue).
+  - Architecture decisions: docs/decisions/ (ADRs).
+  - Known failures and their prevention: docs/failures/.
+  If an artifact contradicts these sources, the source wins. If a source does
+  not answer a question, ask the person; never invent the answer.
+
+  DOMAIN VOCABULARY
+  - Cartera de prueba: Conjunto ficticio de posiciones y efectivo de un inversor.
+  - Posición: Cantidad de un activo concreto incluida en la cartera.
+  - Peso: Proporción que representa una posición sobre el valor de la cartera.
+  - Concentración: Grado en que el valor de la cartera depende de una o pocas posiciones.
+  - Revisión: Observación de la cartera en una fecha y hora de corte.
+  - Cotización de referencia: Último precio disponible para un activo hasta la hora de corte, con su fuente y marca temporal.
+  - Contribución al cambio de valor: Efecto del cambio de precio de una posición calculado con su cantidad en la revisión anterior.
+  - Aportación confirmada: Entrada de dinero con fecha e importe reales comunicados por el usuario.
+  - Capital neto aportado: Entradas de dinero confirmadas menos retiradas confirmadas.
+  - Plan de aportación: Intención registrada de aportar dinero una vez o de forma recurrente, con la información necesaria para revisar su ejecución y su objetivo.
+  - Previsión de aportaciones: Suma de los importes que se espera aportar según el plan vigente en los próximos doce meses.
+  - Corrección: Rectificación de un dato registrado por error que se identifica al comparar revisiones.
+
+  TECH STACK
+  - Local web interface with a single persistent test portfolio and no user account.
+  - Express backend with a REST API under /api/v1.
+  - Local persistence through Prisma, with migrations managed by prisma migrate.
+
+  ARCHITECTURE RULES
+  - Layered backend: src/domain, src/application, src/infrastructure, src/api.
+  - src/domain imports nothing from the other layers, nor from Express or Prisma.
+  - src/application reaches persistence only through interfaces (ports)
+    defined in src/domain.
+  - Handlers in src/api never use Prisma directly; they call src/application
+    services.
+  - REST API under /api/v1. POST for state transitions (/approve, /reject);
+    PUT to modify a resource.
+  - Position, valuation and contribution rules and calculations live in the domain.
+  - Application use cases access historical sources and analysis through ports implemented by infrastructure adapters.
+  - Analysis uses domain-calculated figures and dated evidence. Valuations and sources remain available if analysis is unavailable.
+  - Saved reviews retain the inputs and quotes used. A correction is identified in comparisons and does not rewrite a saved review.
+  - Confirming a scheduled contribution and recording its cash flow is atomic and idempotent.
+  - Deleting the portfolio also deletes its cash flows, plans, reviews and associated analyses.
+  - No CQRS, MediatR, event sourcing or message bus.
+  - Prisma migrations are generated with prisma migrate; never edited by hand.
+  - No secret is committed: configuration comes from environment variables
+    (a local .env, ignored by git).
+  - A new dependency only enters if its change's design.md justifies it.
+  - Every dependency is pinned to an exact version ("1.2.3", never "^1.2.3"
+    or "~1.2.3") and package-lock.json is committed. npm run check:deps enforces it.
+
+  METHODOLOGY
+  Three levels of refinement (PRD -> solution -> slices) before any code.
+  Each slice is delivered through one or more OpenSpec changes, test-first
+  (RED -> GREEN -> REFACTOR). Archiving requires a VALIDATION.md signed by the
+  person who owns the change. The agent never signs or ticks the validation.
+
+  OUT OF SCOPE
+  - El aprendizaje guiado para principiantes se aplaza para validar primero el flujo recurrente de los inversores que ya tienen cartera (D-01).
+  - Las órdenes, la conexión con brókeres, las alertas, las recomendaciones de compra, venta, cambio de importe o asignación y las predicciones de mercado quedan fuera del flujo explicativo y manual acordado (D-02, D-04, D-12).
+  - El coste de adquisición, la ganancia o pérdida desde la compra y el historial de compraventas quedan aplazados porque el flujo puede validarse con posiciones y flujos de dinero (D-05, D-08, D-19).
+  - El análisis en la moneda original de la transacción, la conversión y la moneda de presentación elegida por el usuario se aplazan hasta ampliar la cobertura monetaria (D-22).
+  - El servicio a terceros, la elección de proveedor para ese servicio y la monetización se aplazan hasta validar el uso privado y revisar sus condiciones (D-03, D-27).
+
+githubCopilot:
+  cloudAgent: false
+
+rules:
+  proposal:
+    - State which slice of 03-slices.md this change advances (slice id and issue number).
+    - Explain the problem for the user, not the technical solution.
+    - Include an "Out of scope" section.
+    - List every /api/v1 endpoint added or changed.
+  design:
+    - Record every decision as D-XX with its rationale, the alternatives rejected and its risks.
+    - Include at least one Mermaid diagram (sequence, flow or state).
+    - Name the test seams (domain service, application service, endpoint) and how each behaviour is observed.
+    - Justify every new dependency (purpose, alternatives, maintenance, license) and check that the package exists under that exact name. Give the exact version to install.
+    - State any Prisma schema change and the migration it requires.
+  specs:
+    - Use WHEN/THEN scenarios.
+    - At least 2 scenarios per requirement - happy path plus an edge or invalid case.
+    - Describe observable behaviour, never the implementation.
+    - Use the DOMAIN VOCABULARY terms; never invent synonyms.
+  tasks:
+    - Order as vertical slices - RED, then GREEN, then REFACTOR.
+    - Every behaviour has its test task BEFORE its implementation task.
+    - No task exceeds 2 hours; if one grows, split it.
+    - Mark with [MANUAL] the tasks that need the running environment or a person.
+    - Follow the patterns already in the repository; do not add a second way of doing the same thing.
+    - Tests are deterministic - no dependence on the real clock or the network in unit tests.
+    - The second-to-last task drafts openspec/changes/<change>/VALIDATION.md from docs/templates/VALIDATION.md, filling sections 1-8 only with what was actually run; section 9 (signature) stays empty.
+    - The last task is "- [ ] [MANUAL] Validación registrada en VALIDATION.md y firmada por la persona responsable"; the agent never ticks it.
+
+operations:
+  apply:
+    guidance:
+      - Tick each tasks.md checkbox as soon as the task is done, not at the end.
+      - If you find a gap or a contradiction in the spec or the design, stop and ask; do not resolve it yourself.
+      - A red test is fixed in the implementation, never by weakening the test.
+  archive:
+    guidance:
+      - Do not archive unless VALIDATION.md is signed by a person (section 9 filled in and the confirmation box ticked). The SDD gate in CI rejects the PR otherwise.
+      - After archiving, check that the specs were synced to openspec/specs/.
