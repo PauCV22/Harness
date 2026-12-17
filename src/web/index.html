@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartera de prueba</title>
+  <link rel="stylesheet" href="/portfolio.css">
+  <script type="module" src="/portfolio.mjs"></script>
+</head>
+<body>
+  <main>
+    <h1>Cartera de prueba</h1>
+    <p id="status" role="status">Cargando la cartera…</p>
+    <form id="portfolio-form" hidden>
+      <label for="portfolio-case">Caso de prueba</label>
+      <select id="portfolio-case" required></select>
+      <label for="cash">Efectivo declarado (€)</label>
+      <input id="cash" inputmode="decimal" value="0" required>
+      <fieldset>
+        <legend>Posiciones</legend>
+        <p>Indica la cantidad de los activos que quieras incluir.</p>
+        <div id="assets"></div>
+      </fieldset>
+      <button type="submit">Guardar cartera</button>
+    </form>
+    <section id="saved-portfolio" aria-labelledby="saved-title" hidden>
+      <h2 id="saved-title">Cartera registrada</h2>
+      <p>Efectivo declarado <output id="saved-cash"></output></p>
+      <h3>Posiciones</h3>
+      <ul id="saved-positions"></ul>
+    </section>
+  </main>
+</body>
+</html>
