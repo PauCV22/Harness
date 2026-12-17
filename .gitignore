@@ -22,3 +22,7 @@ Thumbs.db
 *.log
 .DS_Store
 node_modules/
+
+# Base de datos local de la cartera
+/portfolio.db
+/portfolio.db-*

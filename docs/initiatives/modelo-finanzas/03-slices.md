@@ -1,22 +1,22 @@
 # Slices — Multiagente finanzas
 
-| Campo | Valor |
-|---|---|
-| Estado | Borrador |
-| Fecha | 2026-12-16 |
+| Campo    | Valor                            |
+| -------- | -------------------------------- |
+| Estado   | Aprobado                         |
+| Fecha    | 2026-12-16                       |
 | Solución | [02-solution.md](02-solution.md) |
-| PRD | [01-prd.md](01-prd.md) |
+| PRD      | [01-prd.md](01-prd.md)           |
 
 ## 1. Progreso
 
 | Slice | Issue | Changes previstos | Estado | Archivado |
 |---|---|---|---|---|
-| S-01 | — | `bootstrap-local-portfolio`, `value-historical-portfolio` | Pendiente | — |
-| S-02 | — | `record-portfolio-cash-flows`, `compare-portfolio-reviews` | Pendiente | — |
-| S-03 | — | `explain-portfolio-changes` | Pendiente | — |
-| S-04 | — | `schedule-contributions`, `resolve-contribution-occurrences`, `manage-contribution-plan-status` | Pendiente | — |
-| S-05 | — | `assess-contribution-strategy` | Pendiente | — |
-| S-06 | — | `erase-portfolio-history` | Pendiente | — |
+| S-01 | [#3](https://github.com/PauCV22/Harness/issues/3) | `modelo-finanzas-base` ([#9](https://github.com/PauCV22/Harness/issues/9)), `value-historical-portfolio` ([#10](https://github.com/PauCV22/Harness/issues/10)) | En curso | [`modelo-finanzas-base`](../../../openspec/changes/archive/2026-12-17-modelo-finanzas-base/) · 2026-12-17 |
+| S-02 | [#4](https://github.com/PauCV22/Harness/issues/4) | `record-portfolio-cash-flows` ([#11](https://github.com/PauCV22/Harness/issues/11)), `compare-portfolio-reviews` ([#12](https://github.com/PauCV22/Harness/issues/12)) | Pendiente | — |
+| S-03 | [#5](https://github.com/PauCV22/Harness/issues/5) | `explain-portfolio-changes` ([#13](https://github.com/PauCV22/Harness/issues/13)) | Pendiente | — |
+| S-04 | [#6](https://github.com/PauCV22/Harness/issues/6) | `schedule-contributions` ([#14](https://github.com/PauCV22/Harness/issues/14)), `resolve-contribution-occurrences` ([#15](https://github.com/PauCV22/Harness/issues/15)), `manage-contribution-plan-status` ([#16](https://github.com/PauCV22/Harness/issues/16)) | Pendiente | — |
+| S-05 | [#7](https://github.com/PauCV22/Harness/issues/7) | `assess-contribution-strategy` ([#17](https://github.com/PauCV22/Harness/issues/17)) | Pendiente | — |
+| S-06 | [#8](https://github.com/PauCV22/Harness/issues/8) | `erase-portfolio-history` ([#18](https://github.com/PauCV22/Harness/issues/18)) | Pendiente | — |
 
 Los changes son previsiones. Cada slice se cierra con su gate específico, las comprobaciones aplicables del gate común de la solución y el `VALIDATION.md` firmado por la persona responsable para cada change.
 
@@ -44,7 +44,7 @@ Q-01 a Q-03 siguen abiertas en la solución. Su exploración corresponde a los c
 
 ## 4. Slices
 
-### S-01 · Crear y valorar una cartera de prueba
+### S-01 · Crear y valorar una cartera de prueba ([#3](https://github.com/PauCV22/Harness/issues/3))
 
 | Campo | Valor |
 |---|---|
@@ -52,7 +52,7 @@ Q-01 a Q-03 siguen abiertas en la solución. Su exploración corresponde a los c
 | Requisitos | RF-01 (creación, consulta y persistencia), RF-02, RF-03, RF-14 (casos históricos de valoración). |
 | Decisiones | D-03, D-04, D-17, D-18, D-21, D-22, D-24, D-27–D-30. |
 | Depende de | Ninguno. |
-| Changes previstos | `bootstrap-local-portfolio` — entrega el recorrido mínimo para registrar la cartera, con el arranque técnico necesario. `value-historical-portfolio` — incorpora revisiones y valoración con cotizaciones históricas. |
+| Changes previstos | `modelo-finanzas-base` ([#9](https://github.com/PauCV22/Harness/issues/9)) — entrega el recorrido mínimo para registrar la cartera, con el arranque técnico necesario. `value-historical-portfolio` ([#10](https://github.com/PauCV22/Harness/issues/10)) — incorpora revisiones y valoración con cotizaciones históricas. |
 
 | Id | Comprobación | Evidencia |
 |---|---|---|
@@ -60,7 +60,7 @@ Q-01 a Q-03 siguen abiertas en la solución. Su exploración corresponde a los c
 | S-01-G2 | Una cartera mixta usa la última cotización hasta un corte fijo y muestra el origen y la hora del precio de cada activo. El total incluye el efectivo. | Caso histórico con precios esperados de una acción, un ETF y un criptoactivo y permiso de uso registrado. |
 | S-01-G3 | Si falta un precio se identifica el activo y se muestra el subtotal parcial. Los pesos y el ranking requieren un total completo y positivo. | Casos reproducibles de valoración completa, parcial y con total cero. |
 
-### S-02 · Registrar movimientos y comparar revisiones
+### S-02 · Registrar movimientos y comparar revisiones ([#4](https://github.com/PauCV22/Harness/issues/4))
 
 | Campo | Valor |
 |---|---|
@@ -68,7 +68,7 @@ Q-01 a Q-03 siguen abiertas en la solución. Su exploración corresponde a los c
 | Requisitos | RF-01 (corrección de posiciones), RF-04 (comparación, correcciones y flujos manuales), RF-05, RF-06 (movimientos manuales y capital neto). |
 | Decisiones | D-04, D-05, D-08, D-11, D-19, D-23, D-25, D-29. |
 | Depende de | S-01. |
-| Changes previstos | `record-portfolio-cash-flows` — permite registrar y corregir entradas y retiradas y consultar el capital neto. `compare-portfolio-reviews` — compara revisiones y distingue precios, posiciones, efectivo, flujos y correcciones. |
+| Changes previstos | `record-portfolio-cash-flows` ([#11](https://github.com/PauCV22/Harness/issues/11)) — permite registrar y corregir entradas y retiradas y consultar el capital neto. `compare-portfolio-reviews` ([#12](https://github.com/PauCV22/Harness/issues/12)) — compara revisiones y distingue precios, posiciones, efectivo, flujos y correcciones. |
 
 | Id | Comprobación | Evidencia |
 |---|---|---|
@@ -76,7 +76,7 @@ Q-01 a Q-03 siguen abiertas en la solución. Su exploración corresponde a los c
 | S-02-G2 | La primera revisión fija la referencia. En la siguiente se identifican la mayor contribución absoluta, las contribuciones que se compensan y las no calculables. La variación total requiere dos valoraciones completas. | Dos revisiones de corte fijo con contribuciones esperadas y una variante de precio ausente. |
 | S-02-G3 | Una cantidad o un movimiento corregidos aparecen como corrección en la comparación y se conserva la revisión anterior. | Registro de la revisión original y resultado observable de la comparación tras corregir. |
 
-### S-03 · Contrastar la explicación de los cambios
+### S-03 · Contrastar la explicación de los cambios ([#5](https://github.com/PauCV22/Harness/issues/5))
 
 | Campo | Valor |
 |---|---|
@@ -84,14 +84,14 @@ Q-01 a Q-03 siguen abiertas en la solución. Su exploración corresponde a los c
 | Requisitos | RF-10, RF-14 (primera prueba de comprensión). |
 | Decisiones | D-02, D-06, D-07, D-18, D-25, D-27. |
 | Depende de | S-02. |
-| Changes previstos | `explain-portfolio-changes` — muestra hechos, interpretaciones, fuentes e incertidumbre a partir de la comparación. |
+| Changes previstos | `explain-portfolio-changes` ([#13](https://github.com/PauCV22/Harness/issues/13)) — muestra hechos, interpretaciones, fuentes e incertidumbre a partir de la comparación. |
 
 | Id | Comprobación | Evidencia |
 |---|---|---|
 | S-03-G1 | La explicación cita fuentes fechadas para las afirmaciones relevantes, muestra discrepancias e indica cuándo no puede establecerse una causa. Si el análisis está indisponible se pueden consultar los cálculos y las fuentes. | Salidas revisadas con casos de evidencia suficiente, discrepante e insuficiente y uno de indisponibilidad. |
 | S-03-G2 | Al menos cuatro de cinco inversores identifican en menos de tres minutos y sin ayuda la principal contribución, la posición de mayor peso y la evidencia disponible. La tarea incluye contribuciones que se compensan. | Resultados anonimizados con tiempo, respuestas y verificaciones por participante. |
 
-### S-04 · Gestionar el plan de aportaciones y su previsión
+### S-04 · Gestionar el plan de aportaciones y su previsión ([#6](https://github.com/PauCV22/Harness/issues/6))
 
 | Campo | Valor |
 |---|---|
@@ -99,7 +99,7 @@ Q-01 a Q-03 siguen abiertas en la solución. Su exploración corresponde a los c
 | Requisitos | RF-04 (flujos confirmados desde planes), RF-06 (confirmación de un vencimiento), RF-07, RF-08, RF-09 (previsión y diferencia cuantitativa). |
 | Decisiones | D-08–D-11, D-14, D-15. |
 | Depende de | S-03 por orden de entrega. Reutiliza el registro de movimientos de S-02. |
-| Changes previstos | `schedule-contributions` — registra planes y muestra sus vencimientos y la previsión. `resolve-contribution-occurrences` — confirma u omite vencimientos e integra las confirmaciones con el registro de movimientos. `manage-contribution-plan-status` — pausa, reanuda o finaliza un plan y muestra el efecto sobre la previsión. |
+| Changes previstos | `schedule-contributions` ([#14](https://github.com/PauCV22/Harness/issues/14)) — registra planes y muestra sus vencimientos y la previsión. `resolve-contribution-occurrences` ([#15](https://github.com/PauCV22/Harness/issues/15)) — confirma u omite vencimientos e integra las confirmaciones con el registro de movimientos. `manage-contribution-plan-status` ([#16](https://github.com/PauCV22/Harness/issues/16)) — pausa, reanuda o finaliza un plan y muestra el efecto sobre la previsión. |
 
 | Id | Comprobación | Evidencia |
 |---|---|---|
@@ -107,7 +107,7 @@ Q-01 a Q-03 siguen abiertas en la solución. Su exploración corresponde a los c
 | S-04-G2 | Confirmar una aportación con fecha o importe distinto actualiza una sola vez el capital neto y el flujo de la revisión. Repetir la confirmación no duplica el movimiento y omitir el vencimiento no genera un ingreso. | Prueba del recorrido desde el plan hasta movimientos y comparación, con reintento de confirmación. |
 | S-04-G3 | Una pausa o finalización con fecha efectiva cambia la previsión sobre el mismo horizonte y conserva lo ya ejecutado. Se puede registrar el cambio con o sin motivo. | Previsión antes y después, calendario resultante y movimientos ejecutados. |
 
-### S-05 · Valorar la estrategia de aportación
+### S-05 · Valorar la estrategia de aportación ([#7](https://github.com/PauCV22/Harness/issues/7))
 
 | Campo | Valor |
 |---|---|
@@ -115,7 +115,7 @@ Q-01 a Q-03 siguen abiertas en la solución. Su exploración corresponde a los c
 | Requisitos | RF-09 (motivo del cambio y relación con el objetivo), RF-11, RF-12, RF-14 (segunda prueba de comprensión). |
 | Decisiones | D-02, D-12, D-13, D-15, D-16, D-26, D-30. |
 | Depende de | S-04. Reutiliza la valoración de S-01 y el análisis con evidencia de S-03. |
-| Changes previstos | `assess-contribution-strategy` — ofrece la valoración explicativa del plan y el escenario de concentración a precios constantes. |
+| Changes previstos | `assess-contribution-strategy` ([#17](https://github.com/PauCV22/Harness/issues/17)) — ofrece la valoración explicativa del plan y el escenario de concentración a precios constantes. |
 
 | Id | Comprobación | Evidencia |
 |---|---|---|
@@ -123,7 +123,7 @@ Q-01 a Q-03 siguen abiertas en la solución. Su exploración corresponde a los c
 | S-05-G2 | La evaluación se apoya en el objetivo y horizonte declarados. Si falta información, indica qué criterio queda pendiente. Si se aporta el motivo de una pausa, lo relaciona con el objetivo cuando puede y mantiene el alcance explicativo. | Salidas revisadas para planes con información completa e insuficiente y para una pausa con motivo. |
 | S-05-G3 | Al menos cuatro de cinco participantes explican sin ayuda el criterio aplicado, el dato en que se apoya y el efecto de pausar el plan. La prueba incluye un caso con información insuficiente. | Resultados anonimizados y evaluación por tarea según los criterios de la solución. |
 
-### S-06 · Borrar la cartera y su historial
+### S-06 · Borrar la cartera y su historial ([#8](https://github.com/PauCV22/Harness/issues/8))
 
 | Campo | Valor |
 |---|---|
@@ -131,7 +131,7 @@ Q-01 a Q-03 siguen abiertas en la solución. Su exploración corresponde a los c
 | Requisitos | RF-13. |
 | Decisiones | D-20, D-28. |
 | Depende de | S-05. |
-| Changes previstos | `erase-portfolio-history` — incorpora el borrado de la cartera, su historial y los análisis asociados. |
+| Changes previstos | `erase-portfolio-history` ([#18](https://github.com/PauCV22/Harness/issues/18)) — incorpora el borrado de la cartera, su historial y los análisis asociados. |
 
 | Id | Comprobación | Evidencia |
 |---|---|---|

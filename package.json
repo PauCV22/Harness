@@ -15,14 +15,23 @@
     "check:specs": "openspec validate --all --no-interactive",
     "check": "npm run test:harness && npm run check:skills && npm run check:deps && npm run check:failures && npm run check:specs",
     "graph:init": "node scripts/codegraph.mjs init --yes",
-    "graph": "node scripts/codegraph.mjs"
+    "graph": "node scripts/codegraph.mjs",
+    "start": "node src/main.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "db:setup": "RUST_LOG=debug prisma migrate deploy && prisma generate"
   },
   "devDependencies": {
     "@colbymchenry/codegraph": "1.6.7",
     "@fission-ai/openspec": "2.3.0",
-    "lefthook": "2.3.1"
+    "lefthook": "2.3.1",
+    "prisma": "7.8.0"
   },
   "overrides": {
     "tar": "8.1.4"
+  },
+  "dependencies": {
+    "@prisma/adapter-better-sqlite3": "7.8.0",
+    "@prisma/client": "7.8.0",
+    "express": "5.2.1"
   }
 }
